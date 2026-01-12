@@ -138,6 +138,7 @@ JOB_STATUS = [
 ]
 JOB_NAME = ["jobname", "job_name"]
 NETWORK_BUILD = ["networkBuild", "network_build"]
+LAYER = ["layer", "layer"]
 
 USAGE_COUNTER = ["UsageCounter", "hours_used"]
 AVAILABLE_STORAGE = ["PrintererAvailabelStorage", "available_storage"]

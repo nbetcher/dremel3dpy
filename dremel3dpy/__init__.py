@@ -62,6 +62,7 @@ from .helpers.constants import (
     HOME_MESSAGE_PATH,
     JOB_NAME,
     JOB_STATUS,
+    LAYER,
     NETWORK_BUILD,
     PAUSE_COMMAND,
     PLATFORM_TARGET_TEMPERATURE,
@@ -184,6 +185,7 @@ class Dremel3DPrinter:
                     if job_status[JOB_STATUS[0]] in mapped_status
                     else "unknown",
                     JOB_NAME[1]: job_name,
+                    LAYER[1]: job_status.get(LAYER[0], 0),
                     NETWORK_BUILD[1]: job_status[NETWORK_BUILD[0]],
                     PLATFORM_TARGET_TEMPERATURE[1]: job_status[
                         PLATFORM_TARGET_TEMPERATURE[0]
@@ -322,6 +324,10 @@ class Dremel3DPrinter:
 
     def get_filament(self) -> str:
         return self.get_job_status().get(FILAMENT[1])
+
+    def get_layer(self) -> int:
+        """Return the current print layer number."""
+        return self.get_job_status().get(LAYER[1], 0)
 
     def is_busy(self) -> bool:
         return self.get_job_status().get(STATUS[1]) == "busy"
